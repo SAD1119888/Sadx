@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JamesTech Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: relative;
+      z-index: 2;
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .overlay h1 {
+      font-size: 4rem;
+      text-shadow: 0 0 20px #0ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; }
+      to { text-shadow: 0 0 30px #0ff, 0 0 60px #0ff; }
+    }
+
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding: 1rem;
+    }
+
+    .project-btn {
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(45deg, #ff0055, #00ffff, #00ff88, #ff9900);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.3s;
+      box-shadow: 0 0 15px rgba(0,255,255,0.6);
+    }
+
+    .project-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #00ff88, #ff0055, #00ffff, #ff9900);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px #00ffff; }
+      50% { box-shadow: 0 0 30px #00ff88; }
+      100% { box-shadow: 0 0 10px #ff0055; }
+    }
+
+    .whatsapp-buttons {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #25D366;
+      padding: 1rem 1.5rem;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: white;
+      box-shadow: 0 0 15px #25D366;
+      animation: pulseWa 2s infinite;
+      text-decoration: none;
+    }
+
+    .wa-btn img {
+      height: 24px;
+    }
+
+    @keyframes pulseWa {
+      0% { box-shadow: 0 0 10px #25D366; }
+      50% { box-shadow: 0 0 25px #128C7E; }
+      100% { box-shadow: 0 0 10px #25D366; }
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: #ccc;
+      font-size: 1rem;
+      padding: 2rem 0;
+    }
+
+    footer span {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      color: #00ffff;
+    }
+
+    @media screen and (max-width: 600px) {
+      .project-btn {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ WORKING BACKGROUND VIDEO -->
+  <video id="bgvid" autoplay loop playsinline>
+    <source src="https://files.catbox.moe/g552n6.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <script>
+    // Ensure video plays with sound if possible
+    window.addEventListener('load', () => {
+      const vid = document.getElementById("bgvid");
+      vid.muted = false;
+      vid.play().catch(() => {
+        vid.muted = true;
+        vid.play();
+      });
+    });
+  </script>
+
+  <div class="overlay">
+    <h1>JamesTech Projects</h1>
+
+    <div class="projects">
+      <button class="project-btn" onclick="location.href='project1.html'">🚀 Project Alpha</button>
+      <button class="project-btn" onclick="location.href='project2.html'">🧠 AI Tool</button>
+      <button class="project-btn" onclick="location.href='project3.html'">🎮 Game Zone</button>
+      <button class="project-btn" onclick="location.href='project4.html'">💾 File Encryptor</button>
+      <button class="project-btn" onclick="location.href='project5.html'">📊 Dashboard</button>
+      <button class="project-btn" onclick="location.href='project6.html'">🌐 Website Builder</button>
+      <button class="project-btn" onclick="location.href='project7.html'">🎨 Design Lab</button>
+    </div>
+
+    <div class="whatsapp-buttons">
+      <a href="https://wa.me/254785016388" class="wa-btn" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA Logo">
+        WhatsApp Me
+      </a>
+      <a href="https://whatsapp.com/channel/0029VaGeN1R1yj1ZpWjU5F1E" class="wa-btn" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA Logo">
+        WhatsApp Channel
+      </a>
+    </div>
+
+    <footer>
+      <p>Enjoy 😉</p>
+      <span>Skills Level: PRO</span>
+    </footer>
+  </div>
+
+</body>
+</html>
